@@ -1,11 +1,11 @@
 const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+const supabase = createClient(process.env.SPB_URL, process.env.SPB_KEY);
 
 const fetchAndSaveMovie = async (title) => {
   try {
-    const response = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(title)}&apikey=${process.env.OMDB_API_KEY}`);
+    const response = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(title)}&apikey=${process.env.API_KEY}`);
     const data = await response.json();
 
     if (data.Response === "False") throw new Error(`OMDb Error: ${data.Error}`);
